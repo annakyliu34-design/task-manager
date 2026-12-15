@@ -52,3 +52,34 @@ CREATE TABLE IF NOT EXISTS tasks (
     status VARCHAR(20) DEFAULT 'new',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+## 4. Backend (Node.js + Express)
+
+**Установка зависимостей:** `npm install` (выполняется в главной папке `task-manager`).
+
+**Запуск сервера:** `node server.js`. Сервер запускается на порту 3001 (указан в `.env`).
+
+**Конфигурационные файлы:** Файл `.env` содержит:
+* `DB_USER=postgres`
+* `DB_PASSWORD=12345` (укажите свой пароль)
+* `DB_HOST=localhost`
+* `DB_PORT=5432`
+* `DB_NAME=task_manager`
+* `PORT=3001`
+
+**API-методы:**
+
+| HTTP-метод | URL | Назначение | Параметры |
+| :--- | :--- | :--- | :--- |
+| GET | `/tasks` | Получить все задачи | Нет |
+| POST | `/tasks` | Создать задачу | `title`, `description` в теле (JSON) |
+| PUT | `/tasks/:id` | Изменить статус задачи | `id` в URL, `status` в теле |
+| DELETE | `/tasks/:id` | Удалить задачу | `id` в URL |
+
+**Примеры запросов и ответов:**
+
+* **POST /tasks**
+  * Запрос: `{ "title": "Купить хлеб", "description": "В магазине" }`
+  * Ответ: `{ "id": 1, "title": "Купить хлеб", "description": "В магазине", "status": "new", "created_at": "2026-12-15T..." }`
+
+* **GET /tasks**
+  * Ответ: `[ { "id": 1, "title": "Купить хлеб", "description": "В магазине", "status": "new", "created_at": "..." } ]`
