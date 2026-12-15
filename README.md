@@ -38,3 +38,17 @@ task-manager/
 ├── server.js               # Точка входа сервера Node.js
 ├── README.md
 └── tasks_export.csv        # Результат экспорта (создается скриптом)
+## 3. База данных
+
+**Порядок создания:** Используется СУБД PostgreSQL. Вручную или через `db.js` создается база данных `task_manager` и таблица `tasks`.
+
+**SQL-структура таблицы `tasks`:**
+
+```sql
+CREATE TABLE IF NOT EXISTS tasks (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    status VARCHAR(20) DEFAULT 'new',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
