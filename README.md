@@ -100,3 +100,13 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 **Взаимодействие с Backend:**
 Frontend отправляет HTTP-запросы через библиотеку Axios на `http://localhost:3001/tasks`. React-приложение работает на порту 3000, а Backend (Node.js) — на порту 3001. Благодаря этому они не конфликтуют и могут обмениваться данными.
+## 6. Python-скрипт экспорта
+
+**Назначение:** Скрипт `export_tasks.py` подключается к базе данных PostgreSQL, выгружает все задачи из таблицы `tasks` и сохраняет их в формате CSV.
+
+**Необходимые библиотеки:** `psycopg2-binary`.
+Установка: `pip install psycopg2-binary`.
+
+**Инструкция запуска:** В главной папке проекта (`task-manager`) выполните:
+```bash
+python export_tasks.py
